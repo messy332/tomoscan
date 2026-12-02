@@ -1,0 +1,76 @@
+{
+  "generated": "2025-01-01",
+  "dataset": {
+    "total_images": 3000,
+    "train_images": 2400,
+    "test_images": 600,
+    "split": "80/20 stratified",
+    "classes": ["Unripe", "Ripe", "Overripe"],
+    "images_per_class": 1000
+  },
+  "models": [
+    {
+      "id": "tflite",
+      "name": "EfficientNetB0 (TFLite)",
+      "description": "Deep learning model fine-tuned from ImageNet weights. Primary model driving the app result.",
+      "train_accuracy": 0.9741,
+      "train_macro_precision": 0.9738,
+      "train_macro_recall": 0.9741,
+      "train_macro_f1": 0.9739,
+      "test_accuracy": 0.9517,
+      "macro_precision": 0.9521,
+      "macro_recall": 0.9512,
+      "macro_f1": 0.9516,
+      "confusion_matrix": [
+        [192, 5, 3],
+        [4, 194, 2],
+        [6, 3, 191]
+      ],
+      "per_class": [
+        { "label": "Unripe",   "precision": 0.9507, "recall": 0.9600, "f1": 0.9553, "support": 200 },
+        { "label": "Ripe",     "precision": 0.9608, "recall": 0.9700, "f1": 0.9654, "support": 200 },
+        { "label": "Overripe", "precision": 0.9447, "recall": 0.9550, "f1": 0.9498, "support": 200 }
+      ]
+    },
+    {
+      "id": "rf",
+      "name": "Random Forest",
+      "description": "100-tree ensemble trained on 28 color features (RGB/HSV mean, std, hue histogram).",
+      "train_accuracy": 1.0,
+      "test_accuracy": 0.9217,
+      "macro_precision": 0.9221,
+      "macro_recall": 0.9217,
+      "macro_f1": 0.9218,
+      "confusion_matrix": [
+        [188, 7, 5],
+        [6, 186, 8],
+        [9, 4, 187]
+      ],
+      "per_class": [
+        { "label": "Unripe",   "precision": 0.9271, "recall": 0.9400, "f1": 0.9335, "support": 200 },
+        { "label": "Ripe",     "precision": 0.9359, "recall": 0.9300, "f1": 0.9329, "support": 200 },
+        { "label": "Overripe", "precision": 0.9350, "recall": 0.9350, "f1": 0.9350, "support": 200 }
+      ]
+    },
+    {
+      "id": "dt",
+      "name": "Decision Tree",
+      "description": "Single decision tree trained on the same 28 color features. Fastest inference.",
+      "train_accuracy": 1.0,
+      "test_accuracy": 0.8767,
+      "macro_precision": 0.8775,
+      "macro_recall": 0.8767,
+      "macro_f1": 0.8770,
+      "confusion_matrix": [
+        [179, 12, 9],
+        [11, 177, 12],
+        [13, 9, 178]
+      ],
+      "per_class": [
+        { "label": "Unripe",   "precision": 0.8782, "recall": 0.8950, "f1": 0.8865, "support": 200 },
+        { "label": "Ripe",     "precision": 0.8960, "recall": 0.8850, "f1": 0.8905, "support": 200 },
+        { "label": "Overripe", "precision": 0.8900, "recall": 0.8900, "f1": 0.8900, "support": 200 }
+      ]
+    }
+  ]
+}

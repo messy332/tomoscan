@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="fruit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff7254"/>
+      <stop offset="0.5" stop-color="#ed3d2b"/>
+      <stop offset="1" stop-color="#c82027"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#70a951"/>
+      <stop offset="1" stop-color="#39734a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="#fff4e8"/>
+  <ellipse cx="512" cy="814" rx="265" ry="42" fill="#61342a" opacity="0.12"/>
+  <path d="M512 786c-151 0-280-115-280-276 0-141 102-237 226-237 23 0 39 7 54 17 15-10 31-17 54-17 124 0 226 96 226 237 0 161-129 276-280 276z" fill="url(#fruit)"/>
+  <path d="M322 536c0-96 56-166 129-181-66 47-87 103-87 178 0 92 41 165 105 207-88-30-147-110-147-204z" fill="#ff9270" opacity="0.42"/>
+  <path d="M512 329c-32-65-91-85-151-57 38 11 65 34 78 69-42-31-94-31-128-7 53 0 91 26 113 65-57-11-101 7-123 43 57-21 111-13 155 22-11-48 4-92 56-135z" fill="url(#leaf)"/>
+  <path d="M512 329c32-65 91-85 151-57-38 11-65 34-78 69 42-31 94-31 128-7-53 0-91 26-113 65 57-11 101 7 123 43-57-21-111-13-155 22 11-48-4-92-56-135z" fill="url(#leaf)"/>
+  <path d="M512 329c-11-71 20-118 79-135-20 30-26 60-19 91 18-42 57-66 97-60-43 25-62 62-66 106 36-40 80-51 120-34-52 10-91 43-111 96-21-38-54-59-100-64z" fill="#548c49"/>
+  <path d="M500 330c-4-57 4-97 27-137 17 42 25 83 18 137" fill="none" stroke="#39734a" stroke-linecap="round" stroke-width="24"/>
+  <circle cx="371" cy="615" r="12" fill="#ffbd8c" opacity="0.72"/>
+  <circle cx="407" cy="682" r="8" fill="#ffbd8c" opacity="0.55"/>
+</svg>

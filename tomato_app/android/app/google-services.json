@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "721960009896",
+    "firebase_url": "https://tomoscan-3ce6e-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "tomoscan-3ce6e",
+    "storage_bucket": "tomoscan-3ce6e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:721960009896:android:8c2b44679715946887829d",
+        "android_client_info": {
+          "package_name": "co.tomatoscan_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "721960009896-8s7tul56caaepsddlbgl8cmsemitushv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAVXBA2PNwy0ZiNGy0Os9OUKmqH0JAxWpc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "721960009896-8s7tul56caaepsddlbgl8cmsemitushv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,40 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null && auth.token.admin == true",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['displayName', 'email', 'role'])",
+        "displayName": { ".validate": "newData.isString()" },
+        "email":       { ".validate": "newData.isString()" },
+        "role":        { ".validate": "newData.val() == 'user'" }
+      }
+    },
+    "tomato_scans": {
+      ".indexOn": ["user_id"],
+      ".read": "auth != null && (auth.token.admin == true || (query.orderByChild == 'user_id' && query.equalTo == auth.uid))",
+      "$scanId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('user_id').val() == auth.uid) || (data.exists() && data.child('user_id').val() == auth.uid && newData.child('user_id').val() == auth.uid))",
+        ".validate": "newData.hasChildren(['user_id', 'prediction', 'confidence', 'timestamp'])",
+        "user_id": {
+          ".validate": "newData.isString()"
+        },
+        "prediction": {
+          ".validate": "newData.isString()"
+        },
+        "confidence": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "timestamp": {
+          ".validate": "newData.isString()"
+        },
+        "$other": {
+          ".validate": true
+        }
+      }
+    }
+  }
+}

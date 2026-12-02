@@ -1,4 +1,27 @@
-List<double> score(List<double> input) {
+﻿/// Wraps the exported Random Forest and exposes both RF and DT predictions.
+///
+/// [predict] averages all trees (Random Forest — more accurate).
+/// [predictDT] uses only the first tree (Decision Tree — faster, simpler).
+class TomatoEnsemble {
+  static const List<String> labels = ['unripe', 'ripe', 'overripe'];
+
+  /// Random Forest: average all trees, return softmax-like probabilities.
+  static List<double> predict(List<double> features) {
+    return _score(features);
+  }
+
+  /// Decision Tree: use only the first tree (var0 branch).
+  static List<double> predictDT(List<double> features) {
+    return _scoreFirstTree(features);
+  }
+
+}
+
+// ---------------------------------------------------------------------------
+// Generated model code below — do not edit manually.
+// ---------------------------------------------------------------------------
+
+List<double> _score(List<double> input) {
   List<double> var0;
   if (input[13] <= 0.2483000010251999) {
     if (input[2] <= 0.4253152906894684) {
@@ -7098,4 +7121,93 @@ List<double> mulVectorNumber(List<double> v1, double num) {
     result[i] = v1[i] * num;
   }
   return result;
+}
+
+/// Returns probabilities from the first tree only (Decision Tree behaviour).
+List<double> _scoreFirstTree(List<double> input) {
+  List<double> var0;
+  if (input[13] <= 0.2483000010251999) {
+    if (input[2] <= 0.4253152906894684) {
+      if (input[0] <= 0.4145578593015671) {
+        if (input[12] <= 0.3718000054359436) {
+          if (input[7] <= 0.3191870450973511) {
+            if (input[4] <= 0.1489190235733986) {
+              if (input[26] <= 0.0027000000700354576) {
+                var0 = [1.0, 0.0, 0.0];
+              } else {
+                var0 = [0.0, 1.0, 0.0];
+              }
+            } else {
+              var0 = [1.0, 0.0, 0.0];
+            }
+          } else {
+            if (input[17] <= 0.003900000127032399) {
+              if (input[7] <= 0.3290340006351471) {
+                var0 = [0.0, 0.0, 1.0];
+              } else {
+                var0 = [1.0, 0.0, 0.0];
+              }
+            } else {
+              var0 = [0.0, 1.0, 0.0];
+            }
+          }
+        } else {
+          if (input[26] <= 0.0070500001311302185) {
+            if (input[3] <= 0.2858860343694687) {
+              if (input[14] <= 0.006099999882280827) {
+                var0 = [0.0, 0.0, 1.0];
+              } else {
+                if (input[12] <= 0.6847000122070312) {
+                  var0 = [0.0, 1.0, 0.0];
+                } else {
+                  var0 = [0.0, 0.0, 1.0];
+                }
+              }
+            } else {
+              var0 = [1.0, 0.0, 0.0];
+            }
+          } else {
+            if (input[3] <= 0.1714264675974846) {
+              var0 = [0.0, 1.0, 0.0];
+            } else {
+              if (input[8] <= 0.3661866784095764) {
+                if (input[18] <= 0.0069500000681728125) {
+                  var0 = [0.0, 0.0, 1.0];
+                } else {
+                  var0 = [0.0, 1.0, 0.0];
+                }
+              } else {
+                var0 = [0.0, 0.0, 1.0];
+              }
+            }
+          }
+        }
+      } else {
+        if (input[5] <= 0.2025139033794403) {
+          if (input[26] <= 0.016950000077486038) {
+            var0 = [0.0, 1.0, 0.0];
+          } else {
+            var0 = [0.0, 0.0, 1.0];
+          }
+        } else {
+          var0 = [0.0, 1.0, 0.0];
+        }
+      }
+    } else {
+      var0 = [1.0, 0.0, 0.0];
+    }
+  } else {
+    if (input[26] <= 0.012199999764561653) {
+      if (input[1] <= 0.07163380831480026) {
+        var0 = [0.0, 0.0, 1.0];
+      } else {
+        var0 = [0.0, 1.0, 0.0];
+      }
+    } else {
+      var0 = [0.0, 1.0, 0.0];
+    }
+  }
+  final total = var0.reduce((a, b) => a + b);
+  if (total <= 0) return [1.0 / 3, 1.0 / 3, 1.0 / 3];
+  return var0.map((v) => v / total).toList();
 }

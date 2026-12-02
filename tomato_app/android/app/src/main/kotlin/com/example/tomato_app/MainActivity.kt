@@ -1,4 +1,4 @@
-package com.example.tomato_app
+package co.tomatoscan_app
 
 import io.flutter.embedding.android.FlutterActivity
 

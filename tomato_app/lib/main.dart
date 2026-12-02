@@ -1,65 +1,92 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'classifier/classifier_service.dart';
+import 'firebase_options.dart';
+import 'screens/animated_tomato_icon.dart';
 import 'screens/auth/landing_screen.dart';
 import 'screens/home_screen.dart';
+import 'navigation/app_route_observer.dart';
 import 'services/auth_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
-  const supabasePublishableKey =
-      String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
-  if (supabaseUrl.isEmpty || supabasePublishableKey.isEmpty) {
-    throw StateError(
-      'Pass SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY with --dart-define.',
+  unawaited(_warmUpClassifier());
+
+  bool firebaseReady = false;
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    firebaseReady = true;
+  } catch (error) {
+    debugPrint('Firebase initialization failed: $error');
+    firebaseReady = false;
+  }
+
+  if (firebaseReady) {
+    await AuthService.instance.initialize();
+  }
+  runApp(TomatoApp(firebaseReady: firebaseReady));
+}
+
+Future<void> _warmUpClassifier() async {
+  try {
+    await ClassifierService.instance.warmUp();
+  } catch (error, stackTrace) {
+    debugPrint(
+      '[Startup] local classifier warm-up failed: $error\n$stackTrace',
     );
   }
-  await Supabase.initialize(
-    url: supabaseUrl,
-    publishableKey: supabasePublishableKey,
-  );
-  runApp(const TomatoApp());
 }
 
 class TomatoApp extends StatelessWidget {
-  const TomatoApp({super.key});
+  const TomatoApp({super.key, required this.firebaseReady});
+
+  final bool firebaseReady;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TomoScan',
+      title: 'Tomoscan',
       debugShowCheckedModeBanner: false,
+      navigatorObservers: [appRouteObserver],
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFE8441A)),
         useMaterial3: true,
-        fontFamily: 'Roboto',
       ),
-      home: const _AuthGate(),
+      home: firebaseReady ? const _AuthGate() : const LandingScreen(),
     );
   }
 }
 
-/// Checks stored token on startup — routes to landing or home accordingly.
-class _AuthGate extends StatefulWidget {
+class _AuthGate extends StatelessWidget {
   const _AuthGate();
-  @override
-  State<_AuthGate> createState() => _AuthGateState();
-}
 
-class _AuthGateState extends State<_AuthGate> {
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<bool>(
-      future: AuthService.instance.isLoggedIn(),
-      builder: (ctx, snap) {
-        if (snap.connectionState != ConnectionState.done) {
+    final stream = FirebaseAuth.instance.authStateChanges();
+
+    return StreamBuilder<User?>(
+      stream: stream,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return const LandingScreen();
+        }
+
+        if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
-            body: Center(
-              child: Text('🍅', style: TextStyle(fontSize: 64)),
-            ),
+            body: Center(child: AnimatedTomatoIcon(size: 64)),
           );
         }
-        return snap.data == true ? const HomeScreen() : const LandingScreen();
+
+        final user = snapshot.data;
+        // Fix #12: snapshot.data already reflects currentUser from the same
+        // Firebase stream that hasActiveSession reads. The OR was redundant
+        // and could never be true when user == null.
+        return user != null ? const HomeScreen() : const LandingScreen();
       },
     );
   }
